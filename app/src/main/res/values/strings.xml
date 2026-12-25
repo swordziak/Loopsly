@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Loopsly</string>
+    <string name="notification_channel_alarms_name">Alarmy zadań</string>
+    <string name="notification_channel_alarms_desc">Przypomnienia o zbliżającym się terminie zadania</string>
+    <string name="notification_channel_live_updates_name">Zadania na żywo (Live Updates)</string>
+    <string name="notification_channel_live_updates_desc">Trwające powiadomienia Live Updates pokazujące postęp i czas do końca zadania</string>
+    <string name="action_dismiss">Wyłącz</string>
+    <string name="action_snooze_10">Odłóż 10 min</string>
+    <string name="action_mark_done">Zrobione</string>
+    <string name="action_edit_task">Edytuj zadanie</string>
+    <string name="action_stop_live_update">Zakończ Live</string>
+    <string name="live_update_no_deadline">Aktywne zadanie bez terminu</string>
+    <string name="widget_title">Loopsly</string>
+    <string name="widget_empty">Brak zadań do zrobienia</string>
+    <string name="widget_empty_hint">Dotknij +, aby dodać nowe</string>
+    <string name="widget_count_zero">Wszystko gotowe</string>
+    <string name="widget_count_one">1 zadanie</string>
+    <string name="widget_count_many">%1$d zadań</string>
+    <string name="widget_description">Lista aktywnych zadań z terminem i alarmem</string>
+    <string name="widget_add_desc">Dodaj zadanie</string>
+    <string name="widget_refresh_desc">Odśwież listę</string>
+    <string name="widget_check_desc">Oznacz jako wykonane</string>
+</resources>
