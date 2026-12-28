@@ -66,6 +66,10 @@ private class TaskRemoteViewsFactory(
                         )
                     )
                 }
+                if (task.visibleStreakCount >= 2) {
+                    append("  •  🔥 ")
+                    append(task.visibleStreakCount)
+                }
             }
             views.setViewVisibility(R.id.widget_item_meta, View.VISIBLE)
             views.setTextViewText(R.id.widget_item_meta, metaText)

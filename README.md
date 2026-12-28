@@ -6,6 +6,7 @@ Prosta aplikacja na Androida (Kotlin + Jetpack Compose + Material 3) do zarządz
 
 - **Lista zadań** z podziałem na filtry: *Wszystkie*, *Aktywne*, *Powtarzalne*, *Z alarmem*, *Live*, *Zakończone*
 - **Zadania powtarzalne**: *Codziennie*, *Dni robocze (pon–pt)*, *Co tydzień*, *Co miesiąc*, *Co rok* oraz **Niestandardowe** — wybrane dni tygodnia (np. *Co wtorek*, *Pn, Śr, Pt*, *co 2 tygodnie we wtorek i czwartek*) albo *Co X dni*. Po wykonaniu zadania termin, alarm i pasek postępu Live Update automatycznie przesuwają się na kolejne powtórzenie (z opcją **Cofnij**).
+- **Liczenie serii (streak)**: dla zadań powtarzalnych aplikacja zlicza kolejne wykonania i wyświetla ikonę serii (`🔥`) począwszy od **drugiego wykonania** zadania (na karcie, w edytorze, widżecie i w Live Update). Wyłączenie powtarzania zeruje serię.
 - **Live Updates API (Android 16/17)**: przycisk **„Ustaw jako Live Update”** na każdej karcie zadania oraz przełącznik w edytorze — czyste promowane powiadomienie (bez paska postępu) z odliczaniem na pasku stanu oraz akcjami **Zrobione** i **Edytuj zadanie**.
 - **Usuwanie gestem**: przesuń zadanie w lewo, aby je usunąć (z opcją **Cofnij**).
 - **Szybkie oznaczanie wykonania**, edycja po dotknięciu karty oraz usuwanie z opcją **Cofnij**

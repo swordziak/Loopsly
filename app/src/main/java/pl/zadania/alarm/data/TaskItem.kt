@@ -33,11 +33,19 @@ data class TaskItem(
     val recurrenceType: RecurrenceType = RecurrenceType.NONE,
     val recurrenceInterval: Int = 1,
     val recurrenceDaysMask: Int = 0,
+    val streakCount: Int = 0,
     val isCompleted: Boolean = false,
     val createdAtMillis: Long = System.currentTimeMillis()
 ) {
     val isRecurring: Boolean
         get() = recurrenceType != RecurrenceType.NONE
+
+    /**
+     * Streak displayed to the user — active starting from the 2nd completion,
+     * and only for recurring tasks.
+     */
+    val visibleStreakCount: Int
+        get() = if (isRecurring && streakCount >= 2) streakCount else 0
 
     /**
      * Exact timestamp when the reminder alarm should ring, or null if alarm is disabled or no deadline exists.

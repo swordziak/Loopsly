@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.AlarmOff
 import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.Repeat
 import androidx.compose.material.icons.outlined.Schedule
@@ -62,6 +63,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -291,8 +293,14 @@ fun TaskListScreen(
                                     val updated = onToggleComplete(task)
                                     if (updated != null && !task.isCompleted && updated.isRecurring && !updated.isCompleted && updated.dueAtMillis != null) {
                                         scope.launch {
+                                            val nextLabel = TimeFormatting.formatDueDate(updated.dueAtMillis)
+                                            val message = if (updated.visibleStreakCount >= 2) {
+                                                "Seria: ${updated.visibleStreakCount} • Następne powtórzenie: $nextLabel"
+                                            } else {
+                                                "Następne powtórzenie: $nextLabel"
+                                            }
                                             val result = snackbarHostState.showSnackbar(
-                                                message = "Następne powtórzenie: ${TimeFormatting.formatDueDate(updated.dueAtMillis)}",
+                                                message = message,
                                                 actionLabel = "Cofnij",
                                                 duration = SnackbarDuration.Short
                                             )
@@ -588,6 +596,33 @@ private fun TaskCard(
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onTertiaryContainer,
                                         fontWeight = FontWeight.Medium
+                                    )
+                                }
+                            }
+                        }
+
+                        if (task.visibleStreakCount >= 2) {
+                            val streakAccent = Color(0xFFE65100)
+                            Surface(
+                                color = streakAccent.copy(alpha = 0.14f),
+                                shape = RoundedCornerShape(8.dp)
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.LocalFireDepartment,
+                                        contentDescription = "Seria powtórzeń",
+                                        tint = streakAccent,
+                                        modifier = Modifier.size(14.dp)
+                                    )
+                                    Text(
+                                        text = "${task.visibleStreakCount}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = streakAccent,
+                                        fontWeight = FontWeight.Bold
                                     )
                                 }
                             }

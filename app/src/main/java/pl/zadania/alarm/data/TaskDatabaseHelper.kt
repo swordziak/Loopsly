@@ -22,6 +22,7 @@ class TaskDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, 
                 $COL_RECURRENCE_TYPE TEXT NOT NULL DEFAULT 'NONE',
                 $COL_RECURRENCE_INTERVAL INTEGER NOT NULL DEFAULT 1,
                 $COL_RECURRENCE_DAYS_MASK INTEGER NOT NULL DEFAULT 0,
+                $COL_STREAK_COUNT INTEGER NOT NULL DEFAULT 0,
                 $COL_IS_COMPLETED INTEGER NOT NULL DEFAULT 0,
                 $COL_CREATED_AT INTEGER NOT NULL
             )
@@ -40,6 +41,9 @@ class TaskDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, 
         }
         if (oldVersion < 4) {
             db.execSQL("ALTER TABLE $TABLE_TASKS ADD COLUMN $COL_RECURRENCE_DAYS_MASK INTEGER NOT NULL DEFAULT 0")
+        }
+        if (oldVersion < 5) {
+            db.execSQL("ALTER TABLE $TABLE_TASKS ADD COLUMN $COL_STREAK_COUNT INTEGER NOT NULL DEFAULT 0")
         }
     }
 
@@ -130,6 +134,14 @@ class TaskDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, 
                 0
             }
         )
+        put(
+            COL_STREAK_COUNT,
+            if (dueAtMillis != null && recurrenceType != RecurrenceType.NONE) {
+                streakCount.coerceAtLeast(0)
+            } else {
+                0
+            }
+        )
         put(COL_IS_COMPLETED, if (isCompleted) 1 else 0)
         put(COL_CREATED_AT, createdAtMillis)
     }
@@ -149,13 +161,14 @@ class TaskDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, 
         ),
         recurrenceInterval = getInt(getColumnIndexOrThrow(COL_RECURRENCE_INTERVAL)).coerceAtLeast(1),
         recurrenceDaysMask = getInt(getColumnIndexOrThrow(COL_RECURRENCE_DAYS_MASK)),
+        streakCount = getInt(getColumnIndexOrThrow(COL_STREAK_COUNT)).coerceAtLeast(0),
         isCompleted = getInt(getColumnIndexOrThrow(COL_IS_COMPLETED)) == 1,
         createdAtMillis = getLong(getColumnIndexOrThrow(COL_CREATED_AT))
     )
 
     companion object {
         private const val DB_NAME = "zadania_alarm.db"
-        private const val DB_VERSION = 4
+        private const val DB_VERSION = 5
 
         private const val TABLE_TASKS = "tasks"
         private const val COL_ID = "id"
@@ -168,6 +181,7 @@ class TaskDatabaseHelper(context: Context) : SQLiteOpenHelper(context, DB_NAME, 
         private const val COL_RECURRENCE_TYPE = "recurrence_type"
         private const val COL_RECURRENCE_INTERVAL = "recurrence_interval"
         private const val COL_RECURRENCE_DAYS_MASK = "recurrence_days_mask"
+        private const val COL_STREAK_COUNT = "streak_count"
         private const val COL_IS_COMPLETED = "is_completed"
         private const val COL_CREATED_AT = "created_at"
     }

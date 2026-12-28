@@ -273,6 +273,9 @@ object LiveUpdateNotifier {
                     )
                 )
             }
+            if (task.visibleStreakCount >= 2) {
+                add("🔥 ${task.visibleStreakCount}")
+            }
         }
         return parts.joinToString(" • ")
     }

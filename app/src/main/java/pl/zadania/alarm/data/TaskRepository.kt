@@ -39,6 +39,7 @@ class TaskRepository private constructor(context: Context) {
             recurrenceType = if (task.dueAtMillis != null) task.recurrenceType else RecurrenceType.NONE,
             recurrenceInterval = task.recurrenceInterval.coerceAtLeast(1),
             recurrenceDaysMask = if (task.dueAtMillis != null) task.recurrenceDaysMask else 0,
+            streakCount = if (task.dueAtMillis != null && task.isRecurring) task.streakCount.coerceAtLeast(0) else 0,
             createdAtMillis = System.currentTimeMillis()
         )
         val id = dbHelper.insertTask(normalized)
@@ -58,7 +59,8 @@ class TaskRepository private constructor(context: Context) {
             liveUpdateEnabled = task.liveUpdateEnabled && !task.isCompleted,
             recurrenceType = if (task.dueAtMillis != null) task.recurrenceType else RecurrenceType.NONE,
             recurrenceInterval = task.recurrenceInterval.coerceAtLeast(1),
-            recurrenceDaysMask = if (task.dueAtMillis != null) task.recurrenceDaysMask else 0
+            recurrenceDaysMask = if (task.dueAtMillis != null) task.recurrenceDaysMask else 0,
+            streakCount = if (task.dueAtMillis != null && task.isRecurring) task.streakCount.coerceAtLeast(0) else 0
         )
         dbHelper.updateTask(normalized)
         AlarmScheduler.scheduleOrCancel(appContext, normalized)
@@ -145,6 +147,7 @@ class TaskRepository private constructor(context: Context) {
         )
         return task.copy(
             dueAtMillis = nextDue,
+            streakCount = task.streakCount.coerceAtLeast(0) + 1,
             isCompleted = false,
             createdAtMillis = now
         )

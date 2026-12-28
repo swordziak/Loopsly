@@ -132,7 +132,12 @@ class TaskListViewModel(application: Application) : AndroidViewModel(application
                 liveUpdateEnabled = liveUpdateEnabled && (current?.isCompleted != true),
                 recurrenceType = normalizedRecurrence,
                 recurrenceInterval = normalizedInterval,
-                recurrenceDaysMask = normalizedDaysMask
+                recurrenceDaysMask = normalizedDaysMask,
+                streakCount = if (normalizedRecurrence != RecurrenceType.NONE) {
+                    (current?.streakCount ?: 0).coerceAtLeast(0)
+                } else {
+                    0
+                }
             )
             repository.updateTask(updated)
         } else {
